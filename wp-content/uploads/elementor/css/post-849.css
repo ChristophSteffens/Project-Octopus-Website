@@ -274,3 +274,34 @@
 	src: url('../../2023/06/Saira-BlackItalic.ttf') format('truetype');
 }
 /* End Custom Fonts CSS */
+/* Screenshots: runde Ecken wie bei den bereits gerundeten Bildern */
+[data-elementor-type="wp-page"] :is(.elementor-widget-image, .elementor-widget-image-carousel, .elementor-widget-text-editor, .elementor-widget-elementskit-accordion) img {
+	border-radius: 10px;
+}
+
+/* Zitate: weiße Kästen einer Reihe gleich hoch */
+.elementor-widget-elementskit-testimonial .swiper-slide,
+.elementor-widget-elementskit-testimonial .swiper-slide-inner {
+	display: flex;
+	height: auto;
+}
+.elementor-widget-elementskit-testimonial .swiper-slide-inner,
+.elementor-widget-elementskit-testimonial .elementskit-single-testimonial-slider {
+	width: 100%;
+}
+
+/* Screenshots: räumlich gekippt mit sichtbarer Kante; Klassen setzt wp-content/uploads/screenshots.js */
+@media (min-width: 1025px) {
+	img.screenshot-left,
+	img.screenshot-right {
+		margin-block: 20px;
+	}
+	img.screenshot-left {
+		transform: perspective(1100px) scale(.95) rotateX(6deg) rotateY(15deg) rotateZ(-2deg);
+		box-shadow: -1px 0.5px 0 #a3adba, -2px 1px 0 #a3adba, -3px 1.5px 0 #7d8896, -4px 2px 0 #7d8896, -5px 2.5px 0 #7d8896, -6px 3px 0 #7d8896, -7px 3.5px 0 #5c6673, -8px 4px 0 #5c6673, -9px 4.5px 0 #5c6673, -10px 5px 0 #5c6673, -10px 30px 60px rgba(0, 0, 0, .5);
+	}
+	img.screenshot-right {
+		transform: perspective(1100px) scale(.95) rotateX(6deg) rotateY(-15deg) rotateZ(2deg);
+		box-shadow: 1px 0.5px 0 #a3adba, 2px 1px 0 #a3adba, 3px 1.5px 0 #7d8896, 4px 2px 0 #7d8896, 5px 2.5px 0 #7d8896, 6px 3px 0 #7d8896, 7px 3.5px 0 #5c6673, 8px 4px 0 #5c6673, 9px 4.5px 0 #5c6673, 10px 5px 0 #5c6673, 10px 30px 60px rgba(0, 0, 0, .5);
+	}
+}
