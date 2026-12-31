@@ -326,3 +326,23 @@
 	box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
 	pointer-events: none;
 }
+
+/* Videos mit Standbild: starten direkt an Ort und Stelle */
+.video-direct {
+	position: relative;
+	width: 100%;
+	max-width: 900px;
+}
+.video-direct video {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 10px;
+}
+.video-content .video-direct .ekit-video-popup-btn {
+	position: absolute;
+	inset: 35% 0 0; /* unterhalb der Mitte, damit Gesichter frei bleiben */
+	margin: auto;
+	border: 0;
+	cursor: pointer;
+}
