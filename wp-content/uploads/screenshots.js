@@ -20,3 +20,13 @@ document.querySelectorAll('[data-elementor-type="wp-page"] .elementor-widget-ima
 	observer.observe(img);
 	observer.observe(box);
 });
+
+/* Kopfbereich wird beim Scrollen zur schmalen Leiste. Aussehen: post-849.css */
+(function () {
+	var header = document.querySelector('.elementor-location-header');
+	function update() {
+		header.classList.toggle('header-compact', window.scrollY > 34);
+	}
+	window.addEventListener('scroll', update, { passive: true });
+	update();
+})();

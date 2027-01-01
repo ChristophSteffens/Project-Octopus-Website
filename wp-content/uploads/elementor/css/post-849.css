@@ -372,3 +372,47 @@
 	border: 0;
 	cursor: pointer;
 }
+
+
+/* Kopfbereich: bleibt beim Scrollen als schmale Leiste stehen; Klasse setzt wp-content/uploads/screenshots.js */
+html {
+	scroll-padding-top: 90px;
+}
+.elementor-location-header {
+	position: sticky;
+	top: -34px; /* 140px hoher Kopfbereich wird zur 72px hohen Leiste, Inhalt mittig */
+	z-index: 99;
+	pointer-events: none; /* der unsichtbare Rest unter der Leiste soll Klicks durchlassen */
+}
+.elementor-location-header .elementor-widget {
+	pointer-events: auto;
+}
+.elementor-location-header > section::before {
+	content: "";
+	position: absolute;
+	inset: 34px 0;
+	background: #12141F;
+	box-shadow: 0 6px 24px rgba(0, 0, 0, .35);
+	opacity: 0;
+	transition: opacity .25s;
+}
+.elementor-location-header .elementor-widget-image {
+	transform-origin: left center;
+	transition: transform .25s;
+}
+.header-compact > section::before {
+	opacity: 1;
+}
+.header-compact .elementor-widget-image {
+	transform: scale(.5);
+}
+/* Das stehende Menü muss ganz ins Fenster passen: 17 Scripte, also Zeilen bei niedrigen Fenstern enger */
+.elementor-location-header .elementor-nav-menu--main .elementor-nav-menu--dropdown a.elementor-sub-item {
+	padding-block: clamp(3px, calc((100vh - 80px) / 34 - 10px), 13px);
+}
+.elementor-location-header .elementor-nav-menu--toggle .elementor-menu-toggle.elementor-active + .elementor-nav-menu__container {
+	max-height: calc(100vh - 110px);
+	max-height: calc(100dvh - 110px); /* Handys: ohne die Browserleisten */
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
